@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Gráficos - ControlSist</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <h2>Relatórios Gráficos</h2>
+    <canvas id="graficoEstoque"></canvas>
+
+    <script>
+    const ctx = document.getElementById('graficoEstoque');
+
+    new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: ['Produto A', 'Produto B', 'Produto C'],
+        datasets: [{
+          label: 'Estoque',
+          data: [12, 19, 3],
+          backgroundColor: 'rgba(54, 162, 235, 0.5)',
+          borderColor: 'rgba(54, 162, 235, 1)',
+          borderWidth: 1
+        }]
+      },
+      options: {
+        responsive: true,
+        scales: {
+          y: {
+            beginAtZero: true
+          }
+        }
+      }
+    });
+    </script>
+</body>
+</html>
